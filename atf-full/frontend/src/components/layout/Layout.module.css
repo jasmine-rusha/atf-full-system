@@ -1,0 +1,49 @@
+.layout { display:grid; grid-template-columns:228px 1fr; min-height:100vh; }
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+  overflow-y: auto;
+}
+
+.logo { padding: 24px 20px; border-bottom: 1px solid var(--border); }
+.logoMark { font-family: var(--font-display); font-size: 30px; color: rgb(0, 255, 221); letter-spacing:.05em; line-height:1; }
+.logoSub  { font-size: 8px; color: var(--text2); letter-spacing:.18em; text-transform:uppercase; margin-top:3px; }
+
+.nav { flex:1; padding: 12px 0; }
+.navSection { font-size:8px; letter-spacing:.25em; text-transform:uppercase; color:rgb(0, 242, 255); padding:12px 20px 5px; }
+.navItem {
+  display:flex; align-items:center; gap:9px;
+  padding: 9px 20px;
+  font-size: 11px; letter-spacing:.06em;
+  color: var(--text2);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: .15s;
+}
+.navItem:hover { color:var(--text); background:rgba(255,255,255,.025); }
+.navItem.active { color:var(--cyan); border-left-color:var(--cyan); background:rgba(6,214,240,.05); }
+.navIcon { font-size:13px; width:16px; text-align:center; }
+.badge {
+  margin-left:auto; background:var(--red); color:#fff;
+  border-radius:10px; font-size:8px; padding:1px 6px; min-width:18px; text-align:center;
+}
+
+.sidebarBottom { padding:14px 16px; border-top:1px solid var(--border); }
+.clock { font-size:8px; color:var(--muted); letter-spacing:.1em; margin-bottom:10px; }
+.userRow { display:flex; align-items:center; gap:8px; }
+.avatar {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--red); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-sans); font-weight:700; font-size:12px; flex-shrink:0;
+}
+.userInfo { flex:1; min-width:0; }
+.userName { font-size:11px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.userRole { font-size:8px; color:var(--text2); text-transform:uppercase; letter-spacing:.1em; }
+.logoutBtn { background:none; border:none; color:var(--muted); font-size:15px; padding:4px; transition:.15s; }
+.logoutBtn:hover { color:var(--red); }
+
+.main { overflow-y:auto; background:var(--bg); }

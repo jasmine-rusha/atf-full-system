@@ -1,0 +1,19 @@
+.list { display:flex; flex-direction:column; gap:8px; }
+.item {
+  display:flex; align-items:flex-start; gap:14px;
+  background:var(--card); border:1px solid var(--border); border-left:3px solid;
+  padding:14px 16px; transition:.15s;
+}
+.item:hover { border-color:var(--border2); }
+.item.read   { opacity:.5; }
+.sevCRITICAL { border-left-color:var(--red); }
+.sevHIGH     { border-left-color:#ff8c00; }
+.sevMEDIUM   { border-left-color:var(--amber); }
+.sevLOW      { border-left-color:var(--green); }
+
+.icon   { font-size:18px; flex-shrink:0; padding-top:1px; }
+.body   { flex:1; min-width:0; }
+.msg    { font-size:11px; color:var(--text); line-height:1.55; }
+.meta   { font-size:9px; color:var(--muted); margin-top:4px; letter-spacing:.08em; }
+.readBtn{ background:none; border:none; color:var(--muted); font-size:16px; flex-shrink:0; transition:.15s; padding:0 4px; }
+.readBtn:hover { color:var(--green); }

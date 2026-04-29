@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  # ── PostgreSQL Database ──
+  db:
+    image: postgres:16-alpine
+    container_name: atf-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       atf_db
+      POSTGRES_USER:     atf_user
+      POSTGRES_PASSWORD: atf_pass_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - atf_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atf_user -d atf_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── FastAPI Backend ──
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: atf-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://atf_user:atf_pass_2026@db:5432/atf_db
+      SECRET_KEY:   change-this-in-production-very-long-random-string
+      TOKEN_EXPIRE_HOURS: "24"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # ── React Frontend (via Nginx) ──
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: atf-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  atf_pgdata:
+    name: atf_pgdata

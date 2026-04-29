@@ -1,0 +1,239 @@
+/* ===============================
+   FILTER BAR
+================================ */
+
+.filterBar{
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.filterBtn{
+  padding:8px 15px;
+  font-size:10px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  color: rgb(255, 255, 255);
+
+  cursor:pointer;
+  transition:all .25s ease;
+}
+
+.filterBtn:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  box-shadow:0 0 8px rgba(6,214,240,.45);
+}
+
+.filterBtnActive{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  box-shadow:0 0 10px rgba(6,214,240,.5);
+}
+
+.filterModelActive{
+  border-color:var(--amber);
+  color:var(--amber);
+  box-shadow:0 0 10px rgba(255,183,0,.4);
+}
+
+
+/* ===============================
+   TABLE CARD
+================================ */
+
+.tableCard{
+  border:1px solid rgba(6,214,240,.25);
+  background:linear-gradient(180deg,#0a0f1d,#050913);
+  box-shadow:
+    0 0 20px rgba(6,214,240,.08),
+    inset 0 0 10px rgba(6,214,240,.05);
+}
+
+
+/* ===============================
+   TABLE HEADER
+================================ */
+
+:global(table thead th){
+
+  font-size: 10px !important;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:600;
+
+  color:#bcf1e3 !important;
+
+  background:linear-gradient(180deg,#040913,#02060c);
+
+  padding:20px 18px;
+
+  border-bottom:1px solid rgba(6,214,240,.35);
+
+  text-shadow:0 0 6px rgba(6,214,240,.6);
+
+}
+
+
+/* ===============================
+   TABLE BODY
+================================ */
+
+:global(table tbody td){
+
+  font-size:16px;
+  padding:18px;
+
+  border-bottom:1px solid rgba(255,255,255,.04);
+
+}
+
+
+/* ===============================
+   ROW STYLE
+================================ */
+
+.tableRow{
+  transition:all .25s ease;
+}
+
+.tableRow:hover{
+
+  background:rgba(6,214,240,.08);
+
+  box-shadow:
+    inset 3px 0 0 var(--cyan),
+    0 0 10px rgba(6,214,240,.15);
+
+  transform:scale(1.01);
+}
+
+
+/* ===============================
+   ATTACK TYPE
+================================ */
+
+.attackText{
+  font-size:18px;
+  font-weight:600;
+  color:#e6f1ff;
+
+  text-shadow:0 0 5px rgba(6,214,240,.35);
+}
+
+
+/* ===============================
+   MODEL
+================================ */
+
+.modelText{
+  font-size:16px;
+  color:#9fb3d4;
+}
+
+
+/* ===============================
+   ID
+================================ */
+
+.idText{
+  color:#d5dbe2;
+  font-weight:500;
+}
+
+
+/* ===============================
+   CONFIDENCE
+================================ */
+
+.confidenceText{
+  color:var(--cyan);
+  font-weight:600;
+
+  text-shadow:0 0 5px rgba(6,214,240,.4);
+}
+
+
+/* ===============================
+   DATE
+================================ */
+
+.dateText{
+  color:#7a96c7;
+}
+
+
+/* ===============================
+   MODEL TYPE
+================================ */
+
+.classicalType{
+  color:var(--amber);
+  font-weight:600;
+}
+
+.genaiType{
+  color:var(--cyan);
+  font-weight:600;
+}
+
+
+/* ===============================
+   RISK COLORS
+================================ */
+
+.riskLow{
+  color:var(--green);
+  font-weight:600;
+}
+
+.riskMedium{
+  color:var(--amber);
+  font-weight:600;
+}
+
+.riskHigh{
+  color:var(--red);
+  font-weight:700;
+  text-shadow:0 0 6px rgba(255,0,0,.4);
+}
+
+
+/* ===============================
+   FEEDBACK BUTTONS
+================================ */
+
+.feedbackBtns{
+  display:flex;
+  gap:8px;
+}
+
+.feedbackBtn{
+
+  padding:6px 12px;
+  font-size:14px;
+
+  background:rgba(255,255,255,.02);
+
+  border:1px solid rgba(255,255,255,.15);
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:all .25s ease;
+}
+
+.feedbackBtn:hover{
+
+  border-color:var(--cyan);
+  color:var(--cyan);
+
+  box-shadow:0 0 8px rgba(6,214,240,.45);
+
+  transform:translateY(-1px);
+}

@@ -1,0 +1,473 @@
+/* ================================================
+   STATS SECTION
+================================================ */
+
+.statsRow{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.statBox{
+  background:#0f1b27;
+  border:1px solid #1e3448;
+  border-radius:8px;
+  padding:16px 22px;
+  min-width:120px;
+  transition:all .25s ease;
+  box-shadow:0 0 10px rgba(0,0,0,.35);
+}
+
+.statBox:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 16px rgba(0,255,255,.15);
+}
+
+.statLabel{
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#8ea6bb;
+  margin-bottom:6px;
+}
+
+.statValue{
+  font-size:28px;
+  font-weight:700;
+  color:#e6f2ff;
+}
+
+
+/* ================================================
+   FILTERS
+================================================ */
+
+.filterRow{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.search{
+  width:240px;
+  padding:9px 12px;
+  background:#0c1823;
+  border:1px solid #253d52;
+  border-radius:6px;
+  color:#d8e6f3;
+  transition:.2s;
+}
+
+.search:focus{
+  outline:none;
+  border-color:#2ea4ff;
+  box-shadow:0 0 6px rgba(46,164,255,.45);
+}
+
+.select{
+  width:170px;
+  padding:9px 12px;
+  background:#0c1823;
+  border:1px solid #253d52;
+  border-radius:6px;
+  color:#d8e6f3;
+}
+
+
+/* ================================================
+   TABLE
+================================================ */
+
+.row{
+  transition:.2s;
+}
+
+.row:hover{
+  background:rgba(0,255,255,.05);
+  box-shadow:inset 3px 0 0 #00eaff;
+}
+
+:global(table td){
+  vertical-align:middle;
+}
+
+.title{
+  max-width:240px;
+}
+
+.ip,
+.date,
+.type{
+  font-size:12px;
+  color:#93a8bb;
+}
+
+
+/* ================================================
+   ACTION BUTTONS
+================================================ */
+
+.actionsCell{
+  min-width:420px;
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+}
+
+
+/* --------------------------------
+   BASE BUTTON
+-------------------------------- */
+
+.editBtn,
+.investigateBtn,
+.resolveBtn{
+
+  min-width:110px;
+  height:36px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+
+  border-radius:6px;
+  cursor:pointer;
+
+  transition:all .25s ease;
+}
+
+
+/* --------------------------------
+   EDIT BUTTON
+-------------------------------- */
+
+.editBtn{
+  background:#1a3346;
+  border:1px solid #2ea4ff;
+  color:#8ad3ff;
+}
+
+.editBtn:hover{
+  background:#2ea4ff;
+  color:white;
+  transform:translateY(-2px);
+  box-shadow:0 0 12px rgba(46,164,255,.5);
+}
+
+
+/* --------------------------------
+   INVESTIGATE BUTTON
+-------------------------------- */
+
+.investigateBtn{
+  background:#3a3113;
+  border:1px solid #ffd900;
+  color:#ffd900;
+}
+
+.investigateBtn:hover{
+  background:#ffd900;
+  color:black;
+  transform:translateY(-2px);
+  box-shadow:0 0 12px rgba(255,217,0,.6);
+}
+
+
+/* --------------------------------
+   RESOLVE BUTTON
+-------------------------------- */
+
+.resolveBtn{
+  background:#0f3325;
+  border:1px solid #00ff9c;
+  color:#00ff9c;
+}
+
+.resolveBtn:hover{
+  background:#00ff9c;
+  color:#002b1c;
+  transform:translateY(-2px);
+  box-shadow:0 0 12px rgba(0,255,156,.6);
+}
+
+
+/* --------------------------------
+   DELETE BUTTON
+-------------------------------- */
+
+.deleteBtn{
+  all:unset;
+
+  width:32px;
+  height:32px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+  font-size:15px;
+  font-weight:700;
+
+  border:1.5px solid #ff3b3b;
+  color:#ff3b3b;
+
+  background:rgba(255,0,0,.08);
+
+  cursor:pointer;
+  transition:.2s;
+}
+
+.deleteBtn:hover{
+  background:#ff3b3b;
+  color:white;
+  transform:scale(1.15);
+  box-shadow:0 0 10px rgba(255,0,0,.6);
+}
+
+.deleteBtn:active{
+  transform:scale(.9);
+}
+
+
+/* ================================================
+   NEW INCIDENT BUTTON
+================================================ */
+
+.newBtn{
+  background:#ff5f6d;
+  border:none;
+  border-radius:6px;
+  padding:8px 16px;
+  font-size:12px;
+  letter-spacing:.12em;
+  transition:.2s;
+}
+
+.newBtn:hover{
+  background:#ff404f;
+  box-shadow:0 0 10px rgba(255,70,70,.5);
+}
+
+
+/* ================================================
+   MODAL OVERLAY
+================================================ */
+
+:global(.modalOverlay){
+  position:fixed;
+  inset:0;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:rgba(5,10,16,.75);
+  backdrop-filter:blur(8px);
+
+  z-index:999;
+}
+
+
+/* ================================================
+   MODAL BOX
+================================================ */
+
+:global(.modal){
+
+  width:420px;
+  padding:26px 28px;
+
+  background:rgba(12,20,28,.96);
+
+  border-radius:12px;
+
+  border:1px solid rgba(0,255,255,.25);
+
+  box-shadow:
+    0 0 18px rgba(0,255,255,.15),
+    0 20px 60px rgba(0,0,0,.9);
+
+  position:relative;
+
+  animation:modalEnter .25s ease;
+}
+
+
+/* glowing header line */
+
+:global(.modal::before){
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+
+  border-radius:12px 12px 0 0;
+
+  background:linear-gradient(
+    90deg,
+    #ff5f6d,
+    #00eaff,
+    #00ff9c
+  );
+}
+
+
+/* ================================================
+   MODAL HEADER
+================================================ */
+
+:global(.modalHeader){
+
+  font-size:18px;
+  font-weight:600;
+
+  letter-spacing:.08em;
+  text-transform:uppercase;
+
+  color:#c9eaff;
+
+  margin-bottom:20px;
+
+  text-shadow:0 0 8px rgba(0,255,255,.3);
+}
+
+
+/* ================================================
+   CLOSE BUTTON
+================================================ */
+
+:global(.modalClose){
+  position:absolute;
+  top:16px;
+  right:16px;
+
+  font-size:14px;
+
+  color:#7c97ac;
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+:global(.modalClose:hover){
+  color:#ff5f6d;
+  transform:rotate(90deg);
+}
+
+
+/* ================================================
+   INPUT FIELDS
+================================================ */
+
+:global(.modal input),
+:global(.modal textarea){
+
+  width:100%;
+
+  background:#0d1823;
+
+  border:1px solid #263d51;
+
+  border-radius:6px;
+
+  padding:10px 12px;
+
+  font-size:13px;
+
+  color:#d9ecff;
+
+  transition:.2s;
+}
+
+:global(.modal textarea){
+  min-height:90px;
+}
+
+
+/* focus effect */
+
+:global(.modal input:focus),
+:global(.modal textarea:focus){
+
+  outline:none;
+
+  border-color:#2ea4ff;
+
+  box-shadow:0 0 6px rgba(46,164,255,.4);
+}
+
+
+/* ================================================
+   SAVE BUTTON
+================================================ */
+
+:global(.modal button){
+
+  margin-top:18px;
+
+  height:36px;
+
+  border:none;
+
+  border-radius:6px;
+
+  font-weight:600;
+
+  letter-spacing:.08em;
+
+  background:linear-gradient(
+    90deg,
+    #ff7a7a,
+    #ff5f6d
+  );
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:.25s;
+}
+
+
+/* hover effect */
+
+:global(.modal button:hover){
+
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 0 10px rgba(255,90,90,.7),
+    0 0 20px rgba(255,90,90,.3);
+
+}
+
+
+/* ================================================
+   MODAL ANIMATION
+================================================ */
+
+@keyframes modalEnter{
+
+  from{
+    transform:translateY(14px) scale(.96);
+    opacity:0;
+  }
+
+  to{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+
+}

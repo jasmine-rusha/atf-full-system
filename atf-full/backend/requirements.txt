@@ -1,0 +1,25 @@
+# ATF Backend Dependencies
+# Install: pip install -r requirements.txt
+
+# Web framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+# Database ORM
+sqlalchemy==2.0.30
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Data validation
+pydantic[email]==2.7.1
+
+# Machine Learning
+scikit-learn==1.4.2
+numpy==1.26.4
+joblib==1.4.2
+
+# Optional: PostgreSQL support (prod)
+# psycopg2-binary==2.9.9
